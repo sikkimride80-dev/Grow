@@ -1,0 +1,644 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10291f">
+<title>GROW | Learn • Grow • Achieve</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #10291f;
+  color: white;
+}
+
+/* FULL SCREEN BACKGROUND */
+
+.background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #10291f;
+  z-index: 0;
+}
+
+/* Blurred image fills mobile screen edges */
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  background: url("./hero.png") center / cover no-repeat;
+  filter: blur(12px) brightness(.55);
+  transform: scale(1.08);
+}
+
+/* Main poster: preserve complete image */
+
+.background img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 1;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 18, 12, .23);
+  z-index: 2;
+}
+
+/* INTRO SCREEN */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 5;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.intro.hide {
+  opacity: 0;
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+/* GLASS PANEL */
+
+.glass {
+  width: min(580px, 100%);
+  padding: 35px 25px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 25px;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, .3),
+    inset 0 1px 1px rgba(255, 255, 255, .3);
+}
+
+/* HEY CHAMPION */
+
+.headline {
+  font-size: clamp(32px, 8vw, 65px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 0 3px 18px rgba(0,0,0,.6);
+  margin-bottom: 22px;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterDrop .75s cubic-bezier(.2,.8,.3,1) forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes letterDrop {
+  0% {
+    transform: translateY(-150px) rotate(25deg);
+    opacity: 0;
+  }
+
+  75% {
+    transform: translateY(12px) rotate(-5deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* LETTER FIREWORKS */
+
+.letter.boom {
+  animation: letterBoom .9s ease-out forwards;
+}
+
+@keyframes letterBoom {
+  to {
+    transform:
+      translate(var(--x), var(--y))
+      rotate(var(--rotation))
+      scale(.1);
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+
+.welcome-text {
+  font-size: clamp(15px, 3.5vw, 21px);
+  line-height: 1.7;
+  color: white;
+  text-shadow: 0 2px 12px #0008;
+}
+
+.brand {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #d8ffe0;
+}
+
+/* FIREWORK PARTICLES */
+
+.fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.particle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: var(--left);
+  top: var(--top);
+  background: hsl(var(--hue), 100%, 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 15px currentColor;
+  animation: particleExplosion 1.1s ease-out forwards;
+}
+
+@keyframes particleExplosion {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* PERMISSIONS */
+
+.permissions {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+  z-index: 15;
+}
+
+.permissions.show {
+  display: flex;
+  animation: screenAppear .8s ease;
+}
+
+@keyframes screenAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.permission-card {
+  width: min(480px, 100%);
+  padding: 27px 22px;
+  border-radius: 24px;
+
+  background: rgba(8, 35, 24, .82);
+  border: 1px solid rgba(255,255,255,.35);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 15px 50px #0008;
+}
+
+.permission-card h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.permission-card p {
+  color: #d9e9de;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.permission-button {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 13px;
+
+  color: white;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.permission-button:active {
+  transform: scale(.98);
+}
+
+.status {
+  font-size: 12px;
+  color: #a8efb8;
+}
+
+.continue {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 13px;
+
+  background: linear-gradient(120deg, #128b49, #31bb69);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.note {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 15px;
+  color: #d4e4d9;
+  line-height: 1.5;
+}
+
+#mediaInput {
+  display: none;
+}
+
+/* SMALL MOBILE DEVICES */
+
+@media(max-width: 480px) {
+  .glass {
+    padding: 27px 16px;
+  }
+
+  .permission-card {
+    padding: 22px 17px;
+  }
+
+  .background img {
+    object-fit: contain;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .letter {
+    animation-duration: .01ms;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND POSTER -->
+
+<div class="background">
+  <img src="./hero.png" alt="GROW - Learn Grow Achieve">
+</div>
+
+<!-- INTRO ANIMATION -->
+
+<section class="intro" id="intro">
+
+  <div class="glass">
+
+    <h1 class="headline" id="headline"></h1>
+
+    <p class="welcome-text">
+      Please allow the following permissions
+      to start enjoying the features.
+    </p>
+
+    <div class="brand">
+      LEARN • GROW • ACHIEVE
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FIREWORKS -->
+
+<div class="fireworks" id="fireworks"></div>
+
+<!-- PERMISSION SCREEN -->
+
+<section class="permissions" id="permissions">
+
+  <div class="permission-card">
+
+    <h2>🌱 Welcome, Champion!</h2>
+
+    <p>
+      Let's prepare your GROW experience.
+      Enable the permissions needed for the
+      features you want to use.
+    </p>
+
+    <button class="permission-button"
+      onclick="enableNotifications()">
+      <span>🔔 Notifications</span>
+      <span class="status" id="notificationStatus">
+        Not enabled
+      </span>
+    </button>
+
+    <button class="permission-button"
+      onclick="enableMicrophone()">
+      <span>🎙️ Microphone</span>
+      <span class="status" id="micStatus">
+        Not enabled
+      </span>
+    </button>
+
+    <button class="permission-button"
+      onclick="enableCamera()">
+      <span>📷 Camera</span>
+      <span class="status" id="cameraStatus">
+        Not enabled
+      </span>
+    </button>
+
+    <button class="permission-button"
+      onclick="document.getElementById('mediaInput').click()">
+      <span>🖼️ Photos and Videos</span>
+      <span class="status" id="mediaStatus">
+        Choose files
+      </span>
+    </button>
+
+    <input
+      type="file"
+      id="mediaInput"
+      accept="image/*,video/*"
+      multiple
+      onchange="selectMedia(this)"
+    >
+
+    <button class="continue" onclick="continueToGrow()">
+      Continue to GROW →
+    </button>
+
+    <div class="note">
+      Permissions are controlled by your browser.
+      You can change them later in your browser settings.
+      Camera and microphone are only used when requested.
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+/* CREATE FALLING LETTERS */
+
+const headline = document.getElementById("headline");
+const intro = document.getElementById("intro");
+const fireworks = document.getElementById("fireworks");
+const permissions = document.getElementById("permissions");
+
+const text = "HEY CHAMPION!";
+
+[...text].forEach((character, index) => {
+
+  const span = document.createElement("span");
+
+  span.className = "letter";
+  span.textContent = character === " " ? "\u00A0" : character;
+
+  span.style.setProperty(
+    "--delay",
+    `${index * 0.13}s`
+  );
+
+  headline.appendChild(span);
+
+});
+
+/* FIREWORK EFFECT */
+
+function createFireworks() {
+
+  const letters = document.querySelectorAll(".letter");
+
+  letters.forEach(letter => {
+
+    letter.style.setProperty("--x",
+      `${(Math.random() - .5) * 500}px`);
+
+    letter.style.setProperty("--y",
+      `${(Math.random() - .5) * 500}px`);
+
+    letter.style.setProperty("--rotation",
+      `${Math.random() * 500 - 250}deg`);
+
+    letter.classList.add("boom");
+
+  });
+
+  for (let i = 0; i < 65; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.setProperty(
+      "--left",
+      `${35 + Math.random() * 30}%`
+    );
+
+    particle.style.setProperty(
+      "--top",
+      `${30 + Math.random() * 40}%`
+    );
+
+    particle.style.setProperty(
+      "--x",
+      `${(Math.random() - .5) * 450}px`
+    );
+
+    particle.style.setProperty(
+      "--y",
+      `${(Math.random() - .5) * 450}px`
+    );
+
+    particle.style.setProperty(
+      "--hue",
+      `${Math.random() * 360}`
+    );
+
+    fireworks.appendChild(particle);
+
+  }
+
+}
+
+/* ANIMATION SEQUENCE */
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const animationDuration = reducedMotion ? 500 : 4500;
+
+setTimeout(() => {
+
+  createFireworks();
+
+  intro.classList.add("hide");
+
+  setTimeout(() => {
+
+    intro.style.display = "none";
+    permissions.classList.add("show");
+
+  }, 1100);
+
+}, animationDuration);
+
+/* REAL NOTIFICATION PERMISSION */
+
+async function enableNotifications() {
+
+  const status = document.getElementById(
+    "notificationStatus"
+  );
+
+  if (!("Notification" in window)) {
+    status.textContent = "Not supported";
+    return;
+  }
+
+  try {
+
+    const result = await Notification.requestPermission();
+
+    status.textContent = result;
+
+  } catch (error) {
+
+    status.textContent = "Unavailable";
+
+  }
+
+}
+
+/* REAL MICROPHONE PERMISSION */
+
+async function enableMicrophone() {
+
+  const status = document.getElementById("micStatus");
+
+  try {
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+    stream.getTracks().forEach(track => track.stop());
+
+    status.textContent = "Granted ✓";
+
+  } catch (error) {
+
+    status.textContent = "Denied or unavailable";
+
+  }
+
+}
+
+/* REAL CAMERA PERMISSION */
+
+async function enableCamera() {
+
+  const status = document.getElementById("cameraStatus");
+
+  try {
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        video: true
+      });
+
+    stream.getTracks().forEach(track => track.stop());
+
+    status.textContent = "Granted ✓";
+
+  } catch (error) {
+
+    status.textContent = "Denied or unavailable";
+
+  }
+
+}
+
+/* REAL MEDIA FILE PICKER */
+
+function selectMedia(input) {
+
+  const status = document.getElementById("mediaStatus");
+
+  if (input.files.length > 0) {
+
+    status.textContent =
+      input.files.length + " selected ✓";
+
+  }
+
+}
+
+/* CONTINUE */
+
+function continueToGrow() {
+
+  // Temporary destination until we build the homepage.
+  alert("Welcome to GROW! 🌱 Your journey begins now.");
+
+}
+
+</script>
+
+</body>
+</html>
